@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Ads for Hallstatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* A gallery wall, not a dark room: paper ground so the clothes carry the colour.
+   One accent only, taken from the rust linen shirt. Single theme on purpose. */
+:root{
+  --paper:#F5F3EF; --paper-2:#EBE8E2; --card:#FFFFFF;
+  --ink:#17181C; --ink-2:#44464D; --mute:#747370;
+  --clay:#B4522C; --good:#4A6B45;
+  --line:#DBD7D0; --line-2:#E8E5DF;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:var(--clay)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+img{max-width:100%;display:block}
+
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--mute);font-weight:600;margin:0 0 16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6.4vw,72px);
+  line-height:1.03;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--clay)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(27px,3.8vw,40px);
+  line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h3{font-size:14px;font-weight:600;margin:0 0 5px}
+p{margin:0 0 15px;max-width:66ch}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink-2)}
+.sub{color:var(--mute);margin-bottom:28px;max-width:68ch}
+.mute{color:var(--mute)}
+
+header{padding:78px 0 70px;background:var(--ink);color:var(--paper)}
+header h1{color:var(--paper)}
+header .lede{color:#CFCDC8}
+header .eyebrow,header .mute{color:#8F8E8A}
+section{padding:58px 0;border-top:1px solid var(--line)}
+section.band{background:var(--paper-2)}
+section.dark{background:var(--ink);color:var(--paper);border-top:0}
+section.dark h2,section.dark h1{color:var(--paper)}
+section.dark .sub,section.dark .mute{color:#9B9A96}
+section.dark .card{background:#212328;border-color:#32343A}
+
+/* ---- ads ---- */
+.films{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.film{min-width:0;display:flex;flex-direction:column;gap:9px}
+.film video{width:100%;aspect-ratio:9/16;background:#000;border-radius:3px;
+  border:1px solid var(--line)}
+.film .cap{font-size:12.5px;line-height:1.5;margin:0}
+.film .cap b{display:block;margin-bottom:2px}
+.film .cap span{color:var(--mute);display:block}
+.film .cap i{display:block;font-style:normal;color:var(--clay);margin-top:4px;font-size:11.5px}
+
+/* ---- products ---- */
+.prods{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.prod{min-width:0;background:var(--card);border:1px solid var(--line-2);border-radius:3px;
+  overflow:hidden;display:flex;flex-direction:column}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--paper-2)}
+.prod .m{padding:12px 13px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .m b{font-size:12.5px;font-weight:600;line-height:1.35}
+.prod .m .pr{font-size:13px;color:var(--clay);font-weight:600;font-variant-numeric:tabular-nums}
+.prod .m .in{font-size:11px;color:var(--mute);margin-top:auto;padding-top:6px}
+
+/* ---- before / after ---- */
+.pairs{display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.pair{min-width:0}
+.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.pair figure{margin:0}
+/* both halves share one shape, so the two captions sit on the same line */
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;
+  border-radius:3px;border:1px solid var(--line);background:var(--card)}
+.pair .lbl{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);
+  margin:7px 0 0;font-weight:600}
+.pair .lbl.out{color:var(--clay)}
+.pair .say{font-size:12.5px;color:var(--mute);margin:11px 0 0;line-height:1.5}
+
+/* ---- tool marks ---- */
+.mk{width:22px;height:22px;flex:0 0 22px;stroke:currentColor;fill:none;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mk.big{width:30px;height:30px;flex-basis:30px}
+
+/* ---- pipeline ---- */
+.pipe{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line-2);border-radius:4px;
+  padding:16px 15px 15px;display:flex;flex-direction:column;gap:9px;min-width:0;position:relative}
+.step.paid{border-color:#E3B9A4;background:#FDF6F2}
+.step .top{display:flex;gap:10px;align-items:center}
+.step .top .n{font-family:var(--display);font-size:15px;color:var(--mute);
+  margin-left:auto;font-variant-numeric:tabular-nums}
+.step h3{margin:0;font-size:14.5px}
+.step p{margin:0;font-size:12.5px;color:var(--mute);line-height:1.5;max-width:none}
+.step .tool{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+  color:var(--ink-2);margin-top:auto;padding-top:9px;border-top:1px solid var(--line-2)}
+.step.paid .tool{color:var(--clay);border-top-color:#E9D2C5}
+.step.paid .mk{color:var(--clay)}
+.rowlbl{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.rowlbl span{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);
+  font-weight:600;white-space:nowrap}
+.rowlbl::after{content:"";height:1px;background:var(--line);flex:1}
+
+/* ---- tiles ---- */
+.figs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin-top:30px}
+.fig{background:var(--paper);padding:20px 19px}
+section.band .fig{background:var(--paper-2)}
+section.dark .figs{background:#32343A;border-color:#32343A}
+section.dark .fig{background:var(--ink)}
+.fig b{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1;
+  margin-bottom:7px;font-variant-numeric:tabular-nums}
+.fig span{font-size:12.5px;color:var(--mute);line-height:1.45;display:block}
+
+/* ---- tables ---- */
+.tbl{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px;background:var(--card)}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+th{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);font-weight:600;
+  background:var(--paper-2)}
+tbody tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px;line-height:1.4}
+.tname{display:flex;gap:11px;align-items:center}
+.tname b{font-weight:600}
+.free{color:var(--good);font-weight:600}
+.paidv{color:var(--clay);font-weight:700}
+
+/* ---- cards / notes ---- */
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:4px;padding:22px 24px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+.cards p{margin:0;font-size:13px;color:var(--mute);line-height:1.55;max-width:none}
+.cards h3{display:flex;gap:9px;align-items:center}
+/* the cost chain: four boxes, each one the input to the next */
+.chain{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.chain>div{background:var(--card);border:1px solid var(--line-2);border-radius:4px;
+  padding:15px 16px;min-width:0;position:relative}
+.chain>div+div::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:1px;
+  background:var(--line)}
+.chain b{display:block;font-family:var(--display);font-size:26px;line-height:1.1;
+  font-variant-numeric:tabular-nums;margin-bottom:5px;word-break:break-word}
+.chain span{font-size:11.5px;color:var(--mute);line-height:1.45;display:block}
+.chain .last{background:#FDF6F2;border-color:#E3B9A4}
+.chain .last b{color:var(--clay)}
+@media(max-width:760px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain>div+div::before{display:none}}
+
+@media(max-width:900px){
+  .films,.prods{grid-auto-flow:column;grid-auto-columns:74%;grid-template-columns:none;
+    overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .prods{grid-auto-columns:56%}
+  .film,.prod{scroll-snap-align:start}
+  .pairs,.cards{grid-template-columns:1fr}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.pipe{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{padding:46px 0 66px;color:var(--mute);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="m-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M9.5 6.5h.01"/></symbol>
+<symbol id="m-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5 16.5 9.5"/></symbol>
+<symbol id="m-cam" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8 6l1.4-2h5.2L16 6"/></symbol>
+<symbol id="m-film" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7 5v14M17 5v14M2.5 12h19"/><path d="M10.5 8.6v2.2l2-1.1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="m-wave" viewBox="0 0 24 24"><path d="M3 12h2.5l2-6 3 13 2.6-9 2.2 5 1.7-3H21"/></symbol>
+<symbol id="m-smooth" viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><circle cx="3" cy="17" r="1.4" fill="currentColor" stroke="none"/><circle cx="21" cy="17" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="m-cut" viewBox="0 0 24 24"><rect x="2.5" y="7" width="7" height="10" rx="1"/><rect x="11.5" y="7" width="4" height="10" rx="1"/><rect x="17.5" y="7" width="4" height="10" rx="1"/></symbol>
+<symbol id="m-vol" viewBox="0 0 24 24"><path d="M4 15V9M8 18V6M12 16v-8M16 19V5M20 14v-4"/></symbol>
+<symbol id="m-node" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.2"/><circle cx="4.5" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="19.5" cy="18" r="2.2"/><path d="M12 6.7v4M12 10.7H4.5v5M12 10.7h7.5v5M12 10.7v5"/></symbol>
+<symbol id="m-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="m-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="m-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21l-2 2.5M17 12v3"/></symbol>
+<symbol id="m-shirt" viewBox="0 0 24 24"><path d="M9 3 4 5.5V10l2.5.8V21h11V10.8L20 10V5.5L15 3a3 3 0 0 1-6 0z"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Made without being asked &middot; for Kviss Apparels / Hallstatt</p>
+    <h1>Four ads for Hallstatt,<br>made from <em>their own photos</em>.</h1>
+    <p class="lede">No studio, no model, no shoot day. Twelve real products from hallstatt.co.in
+    went in. Four finished ads came out, on a laptop, for about &#8377;840 each.</p>
+    <p class="mute" style="margin-bottom:0">Kanishk Kumar Verma &middot; for the AI Generalist role</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The four ads</h2>
+    <p class="sub">Vertical, for phones. 1080&times;1920, 60 fps. Turn the sound on.</p>
+    <div class="films">
+      <div class="film">
+        <video src="ad1.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
+        <p class="cap"><b>One Shirt, Six Places</b><span>A bright room, a studio, a rooftop at sunset, an office, a courtyard. Ends on the price.</span>
+        <i>White Cotton Viscose Twill Shirt</i></p>
+      </div>
+      <div class="film">
+        <video src="ad2.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
+        <p class="cap"><b>Finding the Shirt</b><span>He is walking in a vest. The shirt is hanging on a door. He puts it on and carries on.</span>
+        <i>Rust Lyocell Linen Plain Shirt</i></p>
+      </div>
+      <div class="film">
+        <video src="ad3.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
+        <p class="cap"><b>Colour Lookbook</b><span>Five clothes shot against bright colour panels, with close-ups of the cloth.</span>
+        <i>Five products in one ad</i></p>
+      </div>
+      <div class="film">
+        <video src="ad4.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
+        <p class="cap"><b>One Walk, Five Worlds</b><span>You only see his feet and the ground. Both change five times: water, stone, sand, concrete.</span>
+        <i>Five products, five places</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Their photo goes in. This comes out.</h2>
+    <p class="sub">Left is the photograph already on hallstatt.co.in. Right is a frame from the
+    ad built out of it. The shirt is never redrawn &mdash; same colour, same buttons, same
+    weave. Only the man, the room and the light are new.</p>
+    <div class="pairs">
+      <div class="pair">
+        <div class="two">
+          <figure><img src="b1.jpg" alt="Hallstatt's product photo of the rust linen shirt">
+            <p class="lbl">Their photo</p></figure>
+          <figure><img src="a1.jpg" alt="The generated scene using the same shirt">
+            <p class="lbl out">What came out</p></figure>
+        </div>
+        <p class="say">Rust Lyocell Linen. Same buttons, same weave, same colour &mdash;
+        now on a person, in a street, in daylight.</p>
+      </div>
+      <div class="pair">
+        <div class="two">
+          <figure><img src="b2.jpg" alt="Hallstatt's product photo of the sage green shirt">
+            <p class="lbl">Their photo</p></figure>
+          <figure><img src="a2.jpg" alt="The generated studio scene using the same shirt">
+            <p class="lbl out">What came out</p></figure>
+        </div>
+        <p class="say">Sage Green Cotton Denim Twill, placed on a studio wall that
+        Hallstatt has never had to book.</p>
+      </div>
+      <div class="pair">
+        <div class="two">
+          <figure><img src="b3.jpg" alt="Hallstatt's product photo of the light brown shirt">
+            <p class="lbl">Their photo</p></figure>
+          <figure><img src="a3.jpg" alt="The same shirt in a generated studio scene">
+            <p class="lbl out">What came out</p></figure>
+        </div>
+        <p class="say">Light Brown Cotton Plain. Same shirt, turned side on against a colour
+        the brand has never shot against.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The pipeline, step by step</h2>
+    <p class="sub">Eight steps, the same every time. Only the two orange ones cost money.
+    The other six are free software running on my own laptop.</p>
+
+    <div class="rowlbl"><span>Read and plan</span></div>
+    <div class="pipe">
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-web"/></svg><span class="n">01</span></div>
+        <h3>Read their store</h3>
+        <p>Pulls the name, the price and the real photograph for all 243 products.</p>
+        <div class="tool">hallstatt.co.in / products.json</div></div>
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-shirt"/></svg><span class="n">02</span></div>
+        <h3>Pick the garment</h3>
+        <p>Chooses one product and downloads the photo the brand already paid for.</p>
+        <div class="tool">Our own code</div></div>
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-pen"/></svg><span class="n">03</span></div>
+        <h3>Write the scene</h3>
+        <p>The room, the light, the man, what he does. The one step done by hand.</p>
+        <div class="tool">Written by me</div></div>
+      <div class="step paid"><div class="top"><svg class="mk"><use href="#m-cam"/></svg><span class="n">04</span></div>
+        <h3>Make the photo</h3>
+        <p>Keeps their shirt exactly. Builds a new man and a new room around it, at 4K.</p>
+        <div class="tool">Nano Banana Pro</div></div>
+    </div>
+
+    <div class="rowlbl"><span>Generate and finish</span></div>
+    <div class="pipe">
+      <div class="step paid"><div class="top"><svg class="mk"><use href="#m-film"/></svg><span class="n">05</span></div>
+        <h3>Make it move</h3>
+        <p>Turns that still into film. Four seconds is its minimum; I keep the first half.</p>
+        <div class="tool">Veo 3.1</div></div>
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-smooth"/></svg><span class="n">06</span></div>
+        <h3>Make it smooth</h3>
+        <p>Invents the in-between frames, so 24 fps becomes 60 fps.</p>
+        <div class="tool">RIFE</div></div>
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-wave"/></svg><span class="n">07</span></div>
+        <h3>Score and cut</h3>
+        <p>A track made for this ad, then the clips joined and the price set in real type.</p>
+        <div class="tool">ElevenLabs Music &middot; Remotion</div></div>
+      <div class="step"><div class="top"><svg class="mk"><use href="#m-vol"/></svg><span class="n">08</span></div>
+        <h3>Fix the volume</h3>
+        <p>Matched to what Instagram expects, so it never arrives quieter than the video before it.</p>
+        <div class="tool">ffmpeg</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Every tool, and what it costs</h2>
+    <p class="sub">Everything that costs money runs through <b>one ElevenLabs API key</b>.
+    Nano Banana Pro and Veo 3.1 are Google's models, but they are not called from Google &mdash;
+    ElevenLabs hosts them, and the picture, the video and the music are all billed from the
+    same pool of credits on the same account. One key, one bill, one number per generation.
+    That is why the costs below can be worked out exactly instead of guessed.</p>
+    <div class="card" style="margin-bottom:26px;max-width:720px">
+      <h3 style="display:flex;gap:9px;align-items:center;margin-bottom:9px">
+        <svg class="mk" style="color:#B4522C"><use href="#m-key"/></svg>What the one key does</h3>
+      <p style="margin:0;font-size:13px;color:var(--mute);max-width:none">
+        <b style="color:var(--ink)">/v1/flows/image</b> &rarr; Nano Banana Pro builds the still &nbsp;&middot;&nbsp;
+        <b style="color:var(--ink)">/v1/flows/video</b> &rarr; Veo 3.1 gives it motion &nbsp;&middot;&nbsp;
+        <b style="color:var(--ink)">/v1/music</b> &rarr; the track.
+        Three endpoints, one account, one monthly allowance of credits.</p>
+    </div>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Tool</th><th>What it does here</th><th class="num">Cost each time</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tname"><svg class="mk"><use href="#m-web"/></svg><b>Hallstatt's store</b></div><small>hallstatt.co.in</small></td>
+          <td>Gives the name, price and real photograph<small>A public list every Shopify store already publishes</small></td>
+          <td class="num"><span class="free">Free</span></td></tr>
+        <tr><td><div class="tname"><svg class="mk" style="color:#B4522C"><use href="#m-cam"/></svg><b>Nano Banana Pro</b></div><small>Google's Gemini 3 Pro Image, run through the ElevenLabs API</small></td>
+          <td>Makes the still photo<small>Keeps their shirt, builds a new man and room around it</small></td>
+          <td class="num"><span class="paidv">&#8377;22.80</span><small>per photo</small></td></tr>
+        <tr><td><div class="tname"><svg class="mk" style="color:#B4522C"><use href="#m-film"/></svg><b>Veo 3.1</b></div><small>Google's model &mdash; the full one, not the fast one &mdash; also through the ElevenLabs API</small></td>
+          <td>Makes the photo move<small>4 seconds of film from one still picture</small></td>
+          <td class="num"><span class="paidv">&#8377;15.11</span><small>per second of film</small></td></tr>
+        <tr><td><div class="tname"><svg class="mk" style="color:#B4522C"><use href="#m-wave"/></svg><b>ElevenLabs Music</b></div><small>same API key, same pool of credits</small></td>
+          <td>Writes the background music<small>One track made for each ad, nothing borrowed</small></td>
+          <td class="num"><span class="paidv">&#8377;5</span><small>one track per ad</small></td></tr>
+        <tr><td><div class="tname"><svg class="mk"><use href="#m-smooth"/></svg><b>RIFE</b></div><small>free, open source</small></td>
+          <td>Makes the movement smooth<small>24 fps becomes 60 fps</small></td>
+          <td class="num"><span class="free">Free</span></td></tr>
+        <tr><td><div class="tname"><svg class="mk"><use href="#m-cut"/></svg><b>Remotion</b></div><small>free, open source</small></td>
+          <td>Cuts the ad together<small>Joins the clips, sets the name and price in real type</small></td>
+          <td class="num"><span class="free">Free</span></td></tr>
+        <tr><td><div class="tname"><svg class="mk"><use href="#m-vol"/></svg><b>ffmpeg</b></div><small>free, open source</small></td>
+          <td>Sets the final volume<small>Matched to Instagram and YouTube</small></td>
+          <td class="num"><span class="free">Free</span></td></tr>
+        <tr><td><div class="tname"><svg class="mk"><use href="#m-node"/></svg><b>Claude Opus 5.5</b></div><small>in Claude Code</small></td>
+          <td>Wrote and debugged every script above<small>Directed by me, checked by me</small></td>
+          <td class="num"><span class="free">My own</span><small>subscription</small></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What one ad costs</h2>
+    <p class="sub">Nothing here is an estimate. The account is billed by characters, every
+    tool reports exactly how many it used, and the whole sum fits in four lines.</p>
+
+    <div class="rowlbl"><span>Step 1 &mdash; what one character costs</span></div>
+    <div class="chain">
+      <div><b>$2,990</b><span>ElevenLabs Scale plan, one year</span></div>
+      <div><b>&#8377;2,69,100</b><span>at &#8377;90 to the dollar</span></div>
+      <div><b>2,16,00,000</b><span>credits that year<br>(18,00,000 a month &times; 12)</span></div>
+      <div class="last"><b>&#8377;0.0125</b><span>per credit</span></div>
+    </div>
+
+    <div class="rowlbl"><span>Step 2 &mdash; what one ad uses</span></div>
+    <p class="mute" style="font-size:13px;margin-bottom:0">Taking the first ad: 18.9 seconds,
+    which is ten clips of 2 seconds. Each clip needs one photo made and one 4-second piece of
+    film made.</p>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>What it makes</th><th class="num">Credits</th><th class="num">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>10 photos <small>Nano Banana Pro, 1,830 each</small></td>
+          <td class="num">18,300</td><td class="num">&#8377;228</td></tr>
+        <tr><td>10 clips of 4 seconds <small>Veo 3.1, 4,850 each</small></td>
+          <td class="num">48,500</td><td class="num">&#8377;604</td></tr>
+        <tr><td>One music track <small>ElevenLabs Music</small></td>
+          <td class="num">400</td><td class="num">&#8377;5</td></tr>
+        <tr><td>Smoothing, cutting, volume <small>RIFE, Remotion, ffmpeg &mdash; free software</small></td>
+          <td class="num">&mdash;</td><td class="num">&#8377;0</td></tr>
+        <tr style="background:var(--paper-2)"><td><b>One finished ad</b></td>
+          <td class="num"><b>67,200</b></td><td class="num"><span class="paidv" style="font-size:16px">&#8377;837</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="figs">
+      <div class="fig"><b>&#8377;837</b><span>what one ad costs to make</span></div>
+      <div class="fig"><b>45 min</b><span>from pressing start to a finished ad</span></div>
+      <div class="fig"><b>26</b><span>ads a month fit in the plan's allowance</span></div>
+      <div class="fig"><b>12</b><span>products already done this way</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#9B9A96">The part that is actually the job</p>
+    <h2>I did not write this alone. I directed it.</h2>
+    <p class="sub" style="max-width:68ch">Every script here &mdash; reading the store, calling
+    the models, the retry logic, the editor, the loudness pass &mdash; was written by
+    <b style="color:#F5F3EF">Claude Opus 5.5</b>, working inside Claude Code on my machine.
+    My job was the other half: deciding what to build, judging every frame it produced, and
+    catching it when it was confidently wrong.</p>
+
+    <div class="cards">
+      <div class="card"><h3 style="color:#F5F3EF"><svg class="mk" style="color:#D98A5F"><use href="#m-node"/></svg>What Claude did</h3>
+        <p>Wrote all the code. Read the store, called the models, handled the errors, joined
+        the clips and set the sound.</p></div>
+      <div class="card"><h3 style="color:#F5F3EF"><svg class="mk" style="color:#D98A5F"><use href="#m-eye"/></svg>What I did</h3>
+        <p>Picked the idea and the look. Wrote every scene. Watched every clip and threw out
+        the bad ones. Decided what each ad was for.</p></div>
+      <div class="card"><h3 style="color:#F5F3EF"><svg class="mk" style="color:#D98A5F"><use href="#m-warn"/></svg>What I checked</h3>
+        <p>A model sounds just as sure when it is wrong. So every number on this page was
+        checked against the real account before it went up.</p></div>
+    </div>
+
+    <p class="mute" style="margin-top:26px;max-width:68ch">That is the part I would bring to
+    the job. Using AI tools is not really the skill any more, everyone does that. The skill is
+    knowing what to ask for, looking properly at what comes back, and not shipping the parts
+    that don't hold up.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The twelve products used</h2>
+    <p class="sub">Every one of these is a real Hallstatt product, with the brand's own
+    photograph and the price as listed on the store.</p>
+    <div class="prods">
+      <div class="prod"><img src="p1.jpg" alt="White Cotton Viscose Twill Shirt">
+        <div class="m"><b>White Cotton Viscose Twill Shirt</b><span class="pr">&#8377;1,499</span><span class="in">One Room</span></div></div>
+      <div class="prod"><img src="p2.jpg" alt="Rust Lyocell Linen Plain Shirt">
+        <div class="m"><b>Rust Lyocell Linen Plain Shirt</b><span class="pr">&#8377;1,799</span><span class="in">Close Up</span></div></div>
+      <div class="prod"><img src="p3.jpg" alt="Sage Green Cotton Denim Twill Shirt">
+        <div class="m"><b>Sage Green Cotton Denim Twill Shirt</b><span class="pr">&#8377;1,949</span><span class="in">Lookbook</span></div></div>
+      <div class="prod"><img src="p4.jpg" alt="Dusty Pink Cotton Premium Drape Shirt">
+        <div class="m"><b>Dusty Pink Cotton Premium Drape Shirt</b><span class="pr">&#8377;2,024</span><span class="in">Lookbook</span></div></div>
+      <div class="prod"><img src="p5.jpg" alt="Light Brown Cotton Plain Regular Fit Shirt">
+        <div class="m"><b>Light Brown Cotton Plain Regular Fit Shirt</b><span class="pr">&#8377;1,724</span><span class="in">Lookbook</span></div></div>
+      <div class="prod"><img src="p6.jpg" alt="Midnight Blue Pique Polo T-Shirt">
+        <div class="m"><b>Midnight Blue Pique Polo T-Shirt</b><span class="pr">&#8377;699</span><span class="in">Lookbook</span></div></div>
+      <div class="prod"><img src="p7.jpg" alt="Rust Orange Ribbed Knit Polo Shirt">
+        <div class="m"><b>Rust Orange Ribbed Knit Polo Shirt</b><span class="pr">&#8377;999</span><span class="in">Lookbook</span></div></div>
+      <div class="prod"><img src="p8.jpg" alt="Azure Paisley Cotton Shirt">
+        <div class="m"><b>Azure Paisley Cotton Shirt</b><span class="pr">&#8377;1,359</span><span class="in">Five Worlds</span></div></div>
+      <div class="prod"><img src="p9.jpg" alt="Black Cotton Viscose Twill Shirt">
+        <div class="m"><b>Black Cotton Viscose Twill Shirt</b><span class="pr">&#8377;1,499</span><span class="in">Five Worlds</span></div></div>
+      <div class="prod"><img src="p10.jpg" alt="Beige Utility-Inspired Shirt for Men">
+        <div class="m"><b>Beige Utility-Inspired Shirt</b><span class="pr">&#8377;1,724</span><span class="in">Five Worlds</span></div></div>
+      <div class="prod"><img src="p11.jpg" alt="Light Blue Cotton Linen Formal Shirt">
+        <div class="m"><b>Light Blue Cotton Linen Formal Shirt</b><span class="pr">&#8377;1,424</span><span class="in">Five Worlds</span></div></div>
+      <div class="prod"><img src="p12.jpg" alt="Brick Red Ribbed Knit Polo Shirt">
+        <div class="m"><b>Brick Red Ribbed Knit Polo Shirt</b><span class="pr">&#8377;999</span><span class="in">Five Worlds</span></div></div>
+    </div>
+    <div class="figs">
+      <div class="fig"><b>243</b><span>products on the store the day it was read</span></div>
+      <div class="fig"><b>243</b><span>already have a good photograph</span></div>
+      <div class="fig"><b>12</b><span>turned into video so far</span></div>
+      <div class="fig"><b>231</b><span>the pipeline has not reached yet</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why I made this</h2>
+    <p>Honestly, I wanted to find out for myself.</p>
+    <p>I took a paid ElevenLabs account and used its API for all of this: the photos, the
+    video, the music. Every price on this page is worked out from that one account, so the
+    numbers are real and not an estimate.</p>
+    <p>What I wanted to know was simple. How good can this actually get? How much of it can
+    Claude handle on its own, and where do I still have to decide? How long does one ad really
+    take from start to finish, and what does the setup look like once you stop reading about
+    it and build it?</p>
+    <p>You can't answer that by reading. So I picked a real brand, used their real product
+    photos, and made four ads properly instead of a test.</p>
+    <p>Now I know. Forty-five minutes. About &#8377;837. And the one thing no model does for
+    you is decide what the ad is supposed to say.</p>
+    <p style="margin-bottom:0">That felt more useful to show you than a CV.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Product photographs belong to Hallstatt and are shown only to explain
+    the work. No Hallstatt model or campaign image was used anywhere. Prices as listed on
+    hallstatt.co.in.</p>
+  </div>
+</footer>
+
+</body>
+</html>
