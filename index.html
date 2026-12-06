@@ -61,6 +61,11 @@ section.dark .card{background:#212328;border-color:#32343A}
 .film .cap b{display:block;margin-bottom:2px}
 .film .cap span{color:var(--mute);display:block}
 .film .cap i{display:block;font-style:normal;color:var(--clay);margin-top:4px;font-size:11.5px}
+.dl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;
+  color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:3px;
+  padding:5px 9px;background:var(--card)}
+.dl:hover{border-color:var(--clay);color:var(--clay)}
+.dl svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* ---- products ---- */
 .prods{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -198,27 +203,32 @@ footer{padding:46px 0 66px;color:var(--mute);font-size:12.5px}
 <section>
   <div class="wrap">
     <h2>The four ads</h2>
-    <p class="sub">Vertical, for phones. 1080&times;1920, 60 fps. Turn the sound on.</p>
+    <p class="sub">Vertical, for phones. 1080&times;1920, 60 fps. Turn the sound on.
+    The four below play at web quality; the full-size files are linked under each one.</p>
     <div class="films">
       <div class="film">
         <video src="ad1.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
         <p class="cap"><b>One Shirt, Six Places</b><span>A bright room, a studio, a rooftop at sunset, an office, a courtyard. Ends on the price.</span>
         <i>White Cotton Viscose Twill Shirt</i></p>
+        <a class="dl" href="originals/1-one-shirt-six-places.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 28 MB</a>
       </div>
       <div class="film">
         <video src="ad2.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
         <p class="cap"><b>Finding the Shirt</b><span>He is walking in a vest. The shirt is hanging on a door. He puts it on and carries on.</span>
         <i>Rust Lyocell Linen Plain Shirt</i></p>
+        <a class="dl" href="originals/2-finding-the-shirt.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 26 MB</a>
       </div>
       <div class="film">
         <video src="ad3.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
         <p class="cap"><b>Colour Lookbook</b><span>Five clothes shot against bright colour panels, with close-ups of the cloth.</span>
         <i>Five products in one ad</i></p>
+        <a class="dl" href="originals/3-colour-lookbook.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 21 MB</a>
       </div>
       <div class="film">
         <video src="ad4.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
         <p class="cap"><b>One Walk, Five Worlds</b><span>You only see his feet and the ground. Both change five times: water, stone, sand, concrete.</span>
         <i>Five products, five places</i></p>
+        <a class="dl" href="originals/4-one-walk-five-worlds.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 46 MB</a>
       </div>
     </div>
   </div>
