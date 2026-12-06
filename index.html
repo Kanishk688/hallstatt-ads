@@ -76,11 +76,7 @@ section.dark .card{background:#212328;border-color:#32343A}
 .soundbar b{display:block;font-size:14.5px;font-weight:600}
 .soundbar span{display:block;font-size:12.5px;color:#B6ADA6;margin-top:2px}
 .soundbar i{font-style:normal;color:#E08A55;font-weight:600}
-.sb-btn{margin-left:auto;flex:0 0 auto;background:var(--clay);color:#fff;border:0;
-  border-radius:3px;padding:10px 18px;font:600 13px var(--body);cursor:pointer}
-.sb-btn:hover{background:#9C441F}
-.sb-btn.on{background:#3C5136}
-@media(max-width:620px){.soundbar{flex-wrap:wrap}.sb-btn{margin-left:0;width:100%}}
+@media(max-width:620px){.soundbar{flex-wrap:wrap}}
 
 .note{margin:26px 0 0;padding:15px 18px;background:#FBF4EF;border:1px solid #E6D2C4;
   border-radius:4px;font-size:13px;line-height:1.6;color:var(--ink-2)}
@@ -89,14 +85,19 @@ section.dark .card{background:#212328;border-color:#32343A}
   vertical-align:-2px;margin-right:7px}
 
 .vid{position:relative}
-.snd{position:absolute;top:9px;right:9px;z-index:2;cursor:pointer;
-  background:rgba(20,16,13,.82);color:#fff;border:0;border-radius:99px;
-  padding:7px 13px;font:600 11.5px var(--body);letter-spacing:.02em;
-  backdrop-filter:blur(3px)}
-.snd::before{content:"\1F508\A0"}
-.snd:hover{background:var(--clay)}
+.snd{position:absolute;top:10px;left:10px;right:10px;z-index:2;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--clay);color:#fff;border:0;border-radius:4px;
+  padding:10px 12px;font:600 12.5px var(--body);letter-spacing:.01em;
+  box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.snd svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.snd .x{display:block}
+.snd .o{display:none}
+.snd:hover{background:#9C441F}
 .snd.on{background:#3C5136}
-.snd.on::before{content:"\1F50A\A0"}
+.snd.on .x{display:none}
+.snd.on .o{display:block}
 
 /* ---- products ---- */
 .prods{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -241,36 +242,35 @@ footer{padding:46px 0 66px;color:var(--mute);font-size:12.5px}
       <svg class="sb-ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>
       <div>
         <b>These films have sound. Please turn it on.</b>
-        <span>Click <i>Sound on</i> on any film below, or use the speaker in the player.</span>
+        <span>Each film has its own switch in its top corner. One plays at a time.</span>
       </div>
-      <button class="sb-btn" type="button" id="soundAll">Turn sound on</button>
     </div>
 
     <div class="films">
       <div class="film">
         <div class="vid"><video src="ad1.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
-          <button class="snd" type="button">Sound on</button></div>
+          <button class="snd" type="button"><svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg><svg class="o" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></button></div>
         <p class="cap"><b>One Shirt, Six Places</b><span>A bright room, a studio, a rooftop at sunset, an office, a courtyard. Ends on the price.</span>
         <i>White Cotton Viscose Twill Shirt</i></p>
         <a class="dl" href="originals/1-one-shirt-six-places.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 28 MB</a>
       </div>
       <div class="film">
         <div class="vid"><video src="ad2.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
-          <button class="snd" type="button">Sound on</button></div>
+          <button class="snd" type="button"><svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg><svg class="o" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></button></div>
         <p class="cap"><b>Finding the Shirt</b><span>He is walking in a vest. The shirt is hanging on a door. He puts it on and carries on.</span>
         <i>Rust Lyocell Linen Plain Shirt</i></p>
         <a class="dl" href="originals/2-finding-the-shirt.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 26 MB</a>
       </div>
       <div class="film">
         <div class="vid"><video src="ad3.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
-          <button class="snd" type="button">Sound on</button></div>
+          <button class="snd" type="button"><svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg><svg class="o" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></button></div>
         <p class="cap"><b>Colour Lookbook</b><span>Five clothes shot against bright colour panels, with close-ups of the cloth.</span>
         <i>Five products in one ad</i></p>
         <a class="dl" href="originals/3-colour-lookbook.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 21 MB</a>
       </div>
       <div class="film">
         <div class="vid"><video src="ad4.mp4" muted loop playsinline autoplay controls preload="metadata"></video>
-          <button class="snd" type="button">Sound on</button></div>
+          <button class="snd" type="button"><svg class="x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg><svg class="o" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></button></div>
         <p class="cap"><b>One Walk, Five Worlds</b><span>You only see his feet and the ground. Both change five times: water, stone, sand, concrete.</span>
         <i>Five products, five places</i></p>
         <a class="dl" href="originals/4-one-walk-five-worlds.mp4" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>Full size, 46 MB</a>
@@ -568,41 +568,49 @@ footer{padding:46px 0 66px;color:var(--mute);font-size:12.5px}
 </footer>
 
 <script>
-// One film plays with sound at a time, so four tracks never overlap.
+// Only one film is ever audible. The player has its own speaker as well as the
+// button above it, so the rule is enforced on the video's volumechange event:
+// however a film is unmuted, the other three go quiet.
 (function () {
-  var films = [].slice.call(document.querySelectorAll(".film .vid"));
-  var all = document.getElementById("soundAll");
+  var films = [].slice.call(document.querySelectorAll(".film .vid")).map(function (f) {
+    return { box: f, v: f.querySelector("video"), b: f.querySelector(".snd") };
+  });
+  var settling = false;
 
-  function label(v, btn) {
-    var on = !v.muted;
-    btn.classList.toggle("on", on);
-    btn.textContent = on ? "Sound on" : "Sound on";
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  function paint(f) {
+    var on = !f.v.muted;
+    f.b.classList.toggle("on", on);
+    f.b.querySelector("span").textContent = on ? "Sound on" : "Sound off — tap to hear it";
+    f.b.setAttribute("aria-pressed", on ? "true" : "false");
   }
 
-  function unmute(target) {
-    films.forEach(function (f) {
-      var v = f.querySelector("video"), b = f.querySelector(".snd");
-      v.muted = f !== target;
-      if (f === target) { v.volume = 1; var p = v.play(); if (p) p.catch(function () {}); }
-      label(v, b);
-    });
-    if (all) {
-      var any = films.some(function (f) { return !f.querySelector("video").muted; });
-      all.classList.toggle("on", any);
-      all.textContent = any ? "Sound is on" : "Turn sound on";
-    }
+  function soloed(winner) {
+    if (settling) return;
+    settling = true;
+    films.forEach(function (f) { if (f !== winner && !f.v.muted) f.v.muted = true; });
+    films.forEach(paint);
+    settling = false;
   }
 
   films.forEach(function (f) {
-    var v = f.querySelector("video"), b = f.querySelector(".snd");
-    label(v, b);
-    b.addEventListener("click", function () {
-      if (v.muted) { unmute(f); } else { v.muted = true; label(v, b); unmute(null); }
+    paint(f);
+
+    // Catches the button, the player's own speaker, and anything else.
+    f.v.addEventListener("volumechange", function () {
+      if (!f.v.muted) { soloed(f); } else if (!settling) { paint(f); }
+    });
+
+    f.b.addEventListener("click", function () {
+      if (f.v.muted) {
+        f.v.muted = false;
+        f.v.volume = 1;
+        var p = f.v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        f.v.muted = true;
+      }
     });
   });
-
-  if (all) all.addEventListener("click", function () { unmute(films[0]); });
 })();
 </script>
 
